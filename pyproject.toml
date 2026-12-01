@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procureguard-ai"
+version = "1.0.0"
+description = "Local-first cross-document Agentic RAG platform for manufacturing procurement auditing."
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=0.2.60",
+    "langchain-ollama>=0.2.2",
+    "langchain-core>=0.3.30",
+    "ollama>=0.6.0",
+    "chromadb>=0.6.0",
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.5",
+    "python-docx>=1.1.2",
+    "pymupdf>=1.25.0",
+    "fpdf2>=2.8.0",
+    "faker>=33.0.0",
+    "networkx>=3.4.0",
+    "plotly>=5.24.0",
+    "streamlit>=1.41.0",
+    "yfinance>=0.2.50",
+    "watchdog>=6.0.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "django>=5.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+    "mypy>=1.14.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".agents", "data", "exports", "obsidian_vault", "backend/*/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"eval/run_benchmark.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = [
+    "chromadb.*",
+    "pymupdf.*",
+    "docx",
+    "docx.*",
+    "fpdf.*",
+    "faker.*",
+    "networkx.*",
+    "plotly.*",
+    "pandas.*",
+    "yfinance.*",
+    "watchdog.*",
+    "langgraph.*",
+    "langchain_ollama.*",
+    "langchain_core.*",
+    "django.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["backend.procurement.models"]
+disallow_subclassing_any = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "live_ollama: tests requiring a running local Ollama server",
+]
