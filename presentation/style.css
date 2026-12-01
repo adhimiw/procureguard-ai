@@ -289,6 +289,17 @@
   z-index: 90;
   pointer-events: none;
 }
+[data-preview="1"] .hud-hint { display: none !important; }
+[data-preview="1"] .slide { transition: none !important; }
+[data-preview="1"] .slide.is-active { opacity: 1 !important; transform: none !important; }
+[data-preview="1"] .slide.is-active [data-anim],
+[data-preview="1"] .slide.is-active [data-anim] > * {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media print { .hud-hint { display: none !important; } }
 
 .tpl-procureguard .badge-inline {
   font-family: var(--font-mono, monospace);
