@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-themes="tokyo-night,catppuccin-mocha,dracula,nord,corporate-clean" data-theme-base="assets/themes/">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProcureGuard AI — Complete Project Presentation</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" id="theme-link" href="assets/themes/tokyo-night.css">
+  <link rel="stylesheet" href="assets/animations/animations.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tpl-procureguard">
+<div class="deck">
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide is-active" data-title="Cover">
+    <div class="cover-fx" data-fx="knowledge-graph"></div>
+    <div class="cover-content">
+      <p class="kicker">Local-First Agentic RAG · Supply Chain &amp; Procurement Auditing</p>
+      <h1 class="h1" data-anim="fade-up">ProcureGuard <span class="grad-text">AI</span></h1>
+      <p class="lede">
+        Cross-document procurement auditing, real-time commodity margin simulation, and citation-backed vendor dispute drafting — running <strong>100% locally</strong> with Django ORM, Hybrid RAG, Obsidian 3D Force Graph, and Ollama.
+      </p>
+      <div class="pill-row" data-anim="stagger-list">
+        <span class="pill accent-pill">Ollama · gemma4-fast + qwen3-embedding:0.6b</span>
+        <span class="pill good">100% Recall &amp; Precision</span>
+        <span class="pill">Django ORM Auto-Sync</span>
+        <span class="pill">Offline Three.js 3D Graph</span>
+        <span class="pill warn">Zero Hallucinated Math</span>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>github.com/adhimiw/procureguard-ai · Built with html-ppt-skill</span>
+      <span>01 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>Welcome everyone. Today I am presenting <strong>ProcureGuard AI</strong> — a 100% local-first cross-document Agentic RAG platform built for manufacturing procurement auditing.</p>
+      <p>Notice what makes this different from a standard PDF chatbot: it runs completely locally on an RTX 4050 laptop with zero cloud API costs and zero sensitive contract data leaving the machine. It combines Django ORM as a relational single source of truth, a three-engine Hybrid RAG layer, a LangGraph verification gate, an offline Obsidian-style 3D force graph, and a quality-gated synthetic data designer.</p>
+      <p>Let's start with why plain RAG chatbots fail in real procurement workflows.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 2: THE PROBLEM ==================== -->
+  <section class="slide" data-title="The Problem">
+    <p class="kicker">01 · Problem Statement</p>
+    <h2 class="h2">Why Standard Chatbots <span class="grad-text">Fail Procurement Audits</span></h2>
+    <p class="lede">Dumping mixed Excel sheets, Word MSAs, and PDF invoices into a single vector database breaks on the exact tasks procurement teams care about most.</p>
+    <div class="grid g3 mt-l" data-anim="stagger-list">
+      <div class="card card-top-bad">
+        <h4>1. Hallucinated Math</h4>
+        <p>LLMs predict tokens — they routinely miscalculate multi-row invoice overcharges, quantity × rate checks, and BOM profit-margin erosion across 12+ finished products.</p>
+      </div>
+      <div class="card card-top-warn">
+        <h4>2. Cross-Document Blindness</h4>
+        <p>Unfiltered vector search mixes legal clauses across 10 different vendors and cannot traverse <strong>Invoice → Vendor → MSA → ISO Cert → QC Report → Finished Good</strong>.</p>
+      </div>
+      <div class="card card-top-purple">
+        <h4>3. Privacy &amp; Stale Data</h4>
+        <p>Uploading confidential MSAs and supplier pricing to cloud APIs violates compliance — and static file embeddings go stale the moment a contract rate or certificate is updated.</p>
+      </div>
+    </div>
+    <div class="card mt-m card-top-good">
+      <p><strong>ProcureGuard AI Solution:</strong> Separate every job into the right deterministic engine — <strong>Django ORM</strong> for source of truth, <strong>Pandas</strong> for math, <strong>NetworkX</strong> for entity hops, <strong>metadata-filtered ChromaDB</strong> for clauses, and <strong>Ollama + Verification Gate</strong> for grounded synthesis.</p>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · Problem &amp; Motivation</span>
+      <span>02 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>If you throw 65 procurement files — Excel workbooks, Word Master Service Agreements, meeting notes, PDF invoices, ISO-9001 certificates, and QC reports — into a basic vector chatbot, three things immediately break.</p>
+      <p>First, LLMs hallucinate spreadsheet math. Second, plain cosine search retrieves clauses from the wrong vendor and misses multi-hop entity links. Third, supplier pricing cannot go to cloud APIs, and flat embeddings go stale whenever data changes.</p>
+      <p>ProcureGuard AI fixes all three by splitting storage, math, graph traversal, and reasoning into specialized local layers.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 3: END-TO-END FLOWCHART ==================== -->
+  <section class="slide" data-title="Architecture Flowchart">
+    <p class="kicker">02 · Complete System Architecture</p>
+    <h2 class="h2">End-to-End <span class="grad-text">Pipeline Flowchart</span></h2>
+    <div class="svg-wrap" data-anim="fade-up">
+      <svg viewBox="0 0 1700 620" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7aa2f7"/>
+          </marker>
+          <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9ece6a"/>
+          </marker>
+          <marker id="arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#e0af68"/>
+          </marker>
+        </defs>
+
+        <!-- Column 1: Data Sources -->
+        <rect x="20" y="30" width="290" height="560" rx="18" fill="rgba(122,162,247,0.07)" stroke="#3b4261" stroke-width="1.5"/>
+        <text x="42" y="64" fill="#7aa2f7" font-size="15" font-weight="700" letter-spacing="1.5">1. DATA INPUTS</text>
+
+        <rect x="40" y="88" width="250" height="106" rx="12" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.5"/>
+        <text x="58" y="118" fill="#c0caf5" font-size="17" font-weight="700">Synthetic Data Studio</text>
+        <text x="58" y="142" fill="#9aa5ce" font-size="13">NeMo Samplers + Ollama Text</text>
+        <text x="58" y="164" fill="#9ece6a" font-size="13">4 Quality Gates + SFT JSONL</text>
+
+        <rect x="40" y="216" width="250" height="106" rx="12" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.5"/>
+        <text x="58" y="246" fill="#c0caf5" font-size="17" font-weight="700">68-File Corpus</text>
+        <text x="58" y="270" fill="#9aa5ce" font-size="13">3 Excel · 20 Word · 45 PDF</text>
+        <text x="58" y="292" fill="#9aa5ce" font-size="13">PyMuPDF · docx · openpyxl</text>
+
+        <rect x="40" y="344" width="250" height="106" rx="12" fill="#1a1b26" stroke="#e0af68" stroke-width="1.5"/>
+        <text x="58" y="374" fill="#c0caf5" font-size="17" font-weight="700">Live PDF Watchdog</text>
+        <text x="58" y="398" fill="#9aa5ce" font-size="13">data/incoming/*.pdf monitor</text>
+        <text x="58" y="420" fill="#e0af68" font-size="13">0.585s parse → audit → alert</text>
+
+        <rect x="40" y="472" width="250" height="96" rx="12" fill="#1a1b26" stroke="#9ece6a" stroke-width="1.5"/>
+        <text x="58" y="502" fill="#c0caf5" font-size="17" font-weight="700">yfinance Market Sync</text>
+        <text x="58" y="526" fill="#9aa5ce" font-size="13">ALI=F Aluminum · HG=F Copper</text>
+        <text x="58" y="548" fill="#9ece6a" font-size="13">Auto offline baseline fallback</text>
+
+        <!-- Column 2: Django Backbone -->
+        <rect x="365" y="110" width="285" height="400" rx="18" fill="rgba(158,206,106,0.08)" stroke="#9ece6a" stroke-width="2"/>
+        <text x="388" y="146" fill="#9ece6a" font-size="15" font-weight="700" letter-spacing="1.5">2. SINGLE SOURCE OF TRUTH</text>
+
+        <rect x="385" y="172" width="245" height="145" rx="12" fill="#1a1b26" stroke="#9ece6a" stroke-width="1.5"/>
+        <text x="404" y="204" fill="#c0caf5" font-size="18" font-weight="700">Django ORM + SQLite</text>
+        <text x="404" y="230" fill="#9aa5ce" font-size="13">8 Relational Tables</text>
+        <text x="404" y="252" fill="#9aa5ce" font-size="13">Vendor · Material · BOM · Invoice</text>
+        <text x="404" y="274" fill="#9aa5ce" font-size="13">Cert · QC · DocRecord · Anomaly</text>
+        <text x="404" y="298" fill="#9ece6a" font-size="13">Admin UI: localhost:8000/admin</text>
+
+        <rect x="385" y="340" width="245" height="145" rx="12" fill="#1a1b26" stroke="#7dcfff" stroke-width="1.5"/>
+        <text x="404" y="372" fill="#c0caf5" font-size="18" font-weight="700">Auto-Sync Signals</text>
+        <text x="404" y="398" fill="#9aa5ce" font-size="13">post_save / post_delete hooks</text>
+        <text x="404" y="420" fill="#9aa5ce" font-size="13">pause_auto_sync() batching</text>
+        <text x="404" y="442" fill="#7dcfff" font-size="13">sync_runtime_from_db()</text>
+        <text x="404" y="464" fill="#9aa5ce" font-size="13">Zero stale embeddings / Excel</text>
+
+        <!-- Column 3: Hybrid RAG Engines -->
+        <rect x="705" y="30" width="320" height="560" rx="18" fill="rgba(187,154,247,0.07)" stroke="#3b4261" stroke-width="1.5"/>
+        <text x="728" y="64" fill="#bb9af7" font-size="15" font-weight="700" letter-spacing="1.5">3. HYBRID RAG LAYER</text>
+
+        <rect x="725" y="90" width="280" height="114" rx="12" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.5"/>
+        <text x="745" y="122" fill="#c0caf5" font-size="18" font-weight="700">Pandas Math Engine</text>
+        <text x="745" y="146" fill="#9aa5ce" font-size="13">Deterministic audits &amp; BOM math</text>
+        <text x="745" y="168" fill="#7aa2f7" font-size="13">Overbilling · ISO · QC · Margins</text>
+        <text x="745" y="188" fill="#9aa5ce" font-size="12">100% exact numeric outputs</text>
+
+        <rect x="725" y="226" width="280" height="122" rx="12" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.5"/>
+        <text x="745" y="258" fill="#c0caf5" font-size="18" font-weight="700">ChromaDB Vector Store</text>
+        <text x="745" y="282" fill="#9aa5ce" font-size="13">qwen3-embedding:0.6b (1024-dim)</text>
+        <text x="745" y="304" fill="#bb9af7" font-size="13">where={vendor_id, doc_type}</text>
+        <text x="745" y="326" fill="#9ece6a" font-size="12">SHA-256 IDs + prune_stale=True</text>
+
+        <rect x="725" y="370" width="280" height="100" rx="12" fill="#1a1b26" stroke="#7dcfff" stroke-width="1.5"/>
+        <text x="745" y="402" fill="#c0caf5" font-size="18" font-weight="700">NetworkX Entity Graph</text>
+        <text x="745" y="426" fill="#9aa5ce" font-size="13">117 nodes · 239 directed edges</text>
+        <text x="745" y="448" fill="#7dcfff" font-size="13">&lt;1 ms multi-hop file resolution</text>
+
+        <rect x="725" y="490" width="280" height="82" rx="12" fill="#1a1b26" stroke="#e0af68" stroke-width="1.5"/>
+        <text x="745" y="520" fill="#c0caf5" font-size="17" font-weight="700">1:1 Obsidian Vault</text>
+        <text x="745" y="544" fill="#e0af68" font-size="13">167 notes · 0 broken wikilinks</text>
+
+        <!-- Column 4: Agent & Gate -->
+        <rect x="1080" y="100" width="265" height="420" rx="18" fill="rgba(224,175,104,0.08)" stroke="#e0af68" stroke-width="2"/>
+        <text x="1100" y="136" fill="#e0af68" font-size="15" font-weight="700" letter-spacing="1.5">4. AGENTIC REASONING</text>
+
+        <rect x="1100" y="164" width="225" height="156" rx="12" fill="#1a1b26" stroke="#e0af68" stroke-width="1.5"/>
+        <text x="1118" y="196" fill="#c0caf5" font-size="18" font-weight="700">LangGraph + Ollama</text>
+        <text x="1118" y="220" fill="#e0af68" font-size="13">gemma4-fast / qwen25-fast</text>
+        <text x="1118" y="242" fill="#9aa5ce" font-size="13">7 Deterministic Tools</text>
+        <text x="1118" y="264" fill="#9aa5ce" font-size="13">8-turn chat memory</text>
+        <text x="1118" y="286" fill="#9aa5ce" font-size="13">Bounded cap: 6 steps</text>
+        <text x="1118" y="308" fill="#9aa5ce" font-size="12">Inline chart / 3D viz tool</text>
+
+        <rect x="1100" y="344" width="225" height="150" rx="12" fill="#1a1b26" stroke="#f7768e" stroke-width="1.5"/>
+        <text x="1118" y="376" fill="#c0caf5" font-size="18" font-weight="700">Verification Gate</text>
+        <text x="1118" y="402" fill="#9aa5ce" font-size="13">Checks every $ amount</text>
+        <text x="1118" y="424" fill="#9aa5ce" font-size="13">within $0.01 vs tool JSON</text>
+        <text x="1118" y="446" fill="#9aa5ce" font-size="13">Checks every cited file</text>
+        <text x="1118" y="472" fill="#9ece6a" font-size="13">PASSED / FLAGGED badge</text>
+
+        <!-- Column 5: UI -->
+        <rect x="1400" y="80" width="280" height="460" rx="18" fill="rgba(125,207,255,0.08)" stroke="#7dcfff" stroke-width="2"/>
+        <text x="1422" y="116" fill="#7dcfff" font-size="15" font-weight="700" letter-spacing="1.5">5. STREAMLIT 5-TAB UI</text>
+
+        <rect x="1420" y="142" width="240" height="62" rx="10" fill="#1a1b26" stroke="#7aa2f7"/>
+        <text x="1436" y="168" fill="#c0caf5" font-size="15" font-weight="700">Tab 1 · Audit Dashboard</text>
+        <text x="1436" y="190" fill="#9aa5ce" font-size="12">$3,255.33 exposure · PDF/MD</text>
+
+        <rect x="1420" y="218" width="240" height="62" rx="10" fill="#1a1b26" stroke="#bb9af7"/>
+        <text x="1436" y="244" fill="#c0caf5" font-size="15" font-weight="700">Tab 2 · Agentic Copilot</text>
+        <text x="1436" y="266" fill="#9aa5ce" font-size="12">Live traces · Memory · Charts</text>
+
+        <rect x="1420" y="294" width="240" height="62" rx="10" fill="#1a1b26" stroke="#9ece6a"/>
+        <text x="1436" y="320" fill="#c0caf5" font-size="15" font-weight="700">Tab 3 · What-If Simulator</text>
+        <text x="1436" y="342" fill="#9aa5ce" font-size="12">Live yfinance + Ollama Briefing</text>
+
+        <rect x="1420" y="370" width="240" height="62" rx="10" fill="#1a1b26" stroke="#7dcfff"/>
+        <text x="1436" y="396" fill="#c0caf5" font-size="15" font-weight="700">Tab 4 · 3D Graph &amp; Sandbox</text>
+        <text x="1436" y="418" fill="#9aa5ce" font-size="12">Offline Three.js · Watchdog</text>
+
+        <rect x="1420" y="446" width="240" height="62" rx="10" fill="#1a1b26" stroke="#e0af68"/>
+        <text x="1436" y="472" fill="#c0caf5" font-size="15" font-weight="700">Tab 5 · Synthetic &amp; DB</text>
+        <text x="1436" y="494" fill="#9aa5ce" font-size="12">NeMo Studio · Django Inspector</text>
+
+        <!-- Connecting arrows -->
+        <line x1="310" y1="260" x2="363" y2="260" stroke="#7aa2f7" stroke-width="3" marker-end="url(#arr)"/>
+        <line x1="310" y1="395" x2="363" y2="395" stroke="#e0af68" stroke-width="3" marker-end="url(#arr-w)"/>
+        <line x1="650" y1="155" x2="723" y2="155" stroke="#9ece6a" stroke-width="2.5" marker-end="url(#arr-g)"/>
+        <line x1="650" y1="286" x2="723" y2="286" stroke="#9ece6a" stroke-width="2.5" marker-end="url(#arr-g)"/>
+        <line x1="650" y1="420" x2="723" y2="420" stroke="#9ece6a" stroke-width="2.5" marker-end="url(#arr-g)"/>
+        <line x1="650" y1="480" x2="723" y2="530" stroke="#9ece6a" stroke-width="2.5" marker-end="url(#arr-g)"/>
+        <line x1="1025" y1="286" x2="1078" y2="286" stroke="#7aa2f7" stroke-width="3" marker-end="url(#arr)"/>
+        <line x1="1345" y1="310" x2="1398" y2="310" stroke="#e0af68" stroke-width="3" marker-end="url(#arr-w)"/>
+      </svg>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · End-to-End Architecture</span>
+      <span>03 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>Here is the complete end-to-end architecture flowing left to right in five clean stages.</p>
+      <p>Stage 1 ingests four sources: our Synthetic Data Studio, the 68-file corpus, live PDFs dropped into the watchdog folder, and live Yahoo Finance metal futures.</p>
+      <p>Stage 2 lands everything inside Django ORM SQLite. Whenever any table updates, Django post_save signals automatically refresh Stage 3 — our Hybrid RAG layer: Pandas DataFrames, ChromaDB vectors, NetworkX graph, and our 1:1 Obsidian vault.</p>
+      <p>Stage 4 is LangGraph plus local Ollama with 7 tools and a strict Verification Gate, streaming directly into our 5-tab Streamlit interface in Stage 5.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 4: HOW THE RAG SYSTEM WORKS ==================== -->
+  <section class="slide" data-title="How RAG Works">
+    <p class="kicker">03 · Hybrid RAG Deep Dive</p>
+    <h2 class="h2">How a PDF Flows Through <span class="grad-text">ProcureGuard RAG</span></h2>
+    <div class="svg-wrap" style="padding:14px 18px">
+      <svg viewBox="0 0 1700 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, sans-serif">
+        <defs>
+          <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7aa2f7"/>
+          </marker>
+        </defs>
+        <rect x="10" y="20" width="285" height="180" rx="14" fill="#1a1b26" stroke="#7aa2f7" stroke-width="2"/>
+        <text x="30" y="54" fill="#7aa2f7" font-size="14" font-weight="700">STEP 1 · PARSE &amp; VALIDATE</text>
+        <text x="30" y="84" fill="#c0caf5" font-size="18" font-weight="700">PyMuPDF + Regex</text>
+        <text x="30" y="112" fill="#9aa5ce" font-size="14">Extracts VND, SKU, INV, qty, rate</text>
+        <text x="30" y="136" fill="#9aa5ce" font-size="14">Sanity check: |qty×rate−total| ≤ $0.05</text>
+        <text x="30" y="168" fill="#9ece6a" font-size="13">~20 ms per PDF</text>
+
+        <line x1="295" y1="110" x2="345" y2="110" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ra)"/>
+
+        <rect x="350" y="20" width="295" height="180" rx="14" fill="#1a1b26" stroke="#bb9af7" stroke-width="2"/>
+        <text x="370" y="54" fill="#bb9af7" font-size="14" font-weight="700">STEP 2 · CHUNK &amp; DEDUPE</text>
+        <text x="370" y="84" fill="#c0caf5" font-size="18" font-weight="700">SHA-256 + Stale Pruning</text>
+        <text x="370" y="112" fill="#9aa5ce" font-size="14">900-char chunks · 120-char overlap</text>
+        <text x="370" y="136" fill="#9aa5ce" font-size="14">Replaces old rel_path on edits</text>
+        <text x="370" y="168" fill="#9ece6a" font-size="13">Zero duplicate chunks (65/65 synced)</text>
+
+        <line x1="645" y1="110" x2="695" y2="110" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ra)"/>
+
+        <rect x="700" y="20" width="315" height="180" rx="14" fill="#1a1b26" stroke="#7dcfff" stroke-width="2"/>
+        <text x="720" y="54" fill="#7dcfff" font-size="14" font-weight="700">STEP 3 · EMBED &amp; INDEX</text>
+        <text x="720" y="84" fill="#c0caf5" font-size="18" font-weight="700">qwen3-embedding:0.6b</text>
+        <text x="720" y="112" fill="#9aa5ce" font-size="14">1024-dim local cosine vectors</text>
+        <text x="720" y="136" fill="#9aa5ce" font-size="14">ChromaDB metadata: vendor_id, doc_type</text>
+        <text x="720" y="168" fill="#7dcfff" font-size="13">0.585s end-to-end new PDF ingest</text>
+
+        <line x1="1015" y1="110" x2="1065" y2="110" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ra)"/>
+
+        <rect x="1070" y="20" width="300" height="180" rx="14" fill="#1a1b26" stroke="#e0af68" stroke-width="2"/>
+        <text x="1090" y="54" fill="#e0af68" font-size="14" font-weight="700">STEP 4 · HYBRID RETRIEVAL</text>
+        <text x="1090" y="84" fill="#c0caf5" font-size="18" font-weight="700">3-Engine Tool Routing</text>
+        <text x="1090" y="112" fill="#9aa5ce" font-size="14">Pandas → exact math &amp; audits</text>
+        <text x="1090" y="136" fill="#9aa5ce" font-size="14">NetworkX → linked files (&lt;1 ms)</text>
+        <text x="1090" y="168" fill="#e0af68" font-size="13">ChromaDB where={} → exact clauses</text>
+
+        <line x1="1370" y1="110" x2="1420" y2="110" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ra)"/>
+
+        <rect x="1425" y="20" width="265" height="180" rx="14" fill="#1a1b26" stroke="#9ece6a" stroke-width="2"/>
+        <text x="1445" y="54" fill="#9ece6a" font-size="14" font-weight="700">STEP 5 · VERIFY</text>
+        <text x="1445" y="84" fill="#c0caf5" font-size="18" font-weight="700">Verification Gate</text>
+        <text x="1445" y="112" fill="#9aa5ce" font-size="14">Matches every $ within $0.01</text>
+        <text x="1445" y="136" fill="#9aa5ce" font-size="14">Checks cited .pdf/.docx/.xlsx</text>
+        <text x="1445" y="168" fill="#9ece6a" font-size="13">Blocks ungrounded claims</text>
+      </svg>
+    </div>
+
+    <div class="grid g3 mt-m" data-anim="stagger-list">
+      <div class="card card-top-accent">
+        <h4>Why Metadata Filtering Matters</h4>
+        <p>Querying <code>where={"vendor_id": "VND-008", "doc_type": "msa"}</code> searches only VND-008's contract — never bleeding penalty clauses from other vendors.</p>
+      </div>
+      <div class="card card-top-purple">
+        <h4>Why GraphRAG (NetworkX)</h4>
+        <p>Given <code>INV-2026-008</code>, NetworkX resolves <code>VND-008</code>, <code>RM-SS304</code>, <code>MSA_VND-008.docx</code>, <code>ISO9001</code>, <code>QIR</code>, and <code>FG-110/112</code> in under 1 millisecond.</p>
+      </div>
+      <div class="card card-top-good">
+        <h4>Zero-Duplicate Vector Hygiene</h4>
+        <p><code>index_documents(..., prune_stale=True)</code> hashes every <code>rel_path:text</code>, replaces modified chunks automatically, and prunes orphaned vectors on every sync.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · Hybrid RAG Flow (src/ingestion/)</span>
+      <span>04 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>Let's zoom into how a PDF actually enters and gets retrieved by our Hybrid RAG system — this entire pipeline takes just 0.585 seconds per new PDF.</p>
+      <p>Step 1: PyMuPDF extracts text and regex parses canonical IDs plus runs an arithmetic sanity check on quantity times unit price. Step 2: text is split into 900-character overlapping chunks with deterministic SHA-256 IDs and automatic stale-chunk pruning so we never accumulate duplicate vectors.</p>
+      <p>Step 3: local Ollama qwen3-embedding:0.6b creates 1024-dimensional vectors stored in ChromaDB with strict vendor_id and doc_type metadata. Step 4: at query time, LangGraph routes math to Pandas, entity links to NetworkX, and legal text to filtered ChromaDB. Step 5: our Verification Gate checks every dollar amount and filename before showing the answer.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 5: DJANGO ORM & AUTO-SYNC ==================== -->
+  <section class="slide" data-title="Django Backbone">
+    <p class="kicker">04 · Relational Backbone &amp; Reactivity</p>
+    <h2 class="h2">Django ORM + <span class="grad-text">Automatic RAG Self-Sync</span></h2>
+    <div class="grid g-asym mt-m">
+      <div class="card card-top-good">
+        <h4>8 Relational Tables in SQLite (<span class="badge-inline">data/procureguard.sqlite3</span>)</h4>
+        <table class="table-mini">
+          <thead><tr><th>Model</th><th>Role in Pipeline</th></tr></thead>
+          <tbody>
+            <tr><td>RawMaterial</td><td>SKUs, baseline &amp; live yfinance rates</td></tr>
+            <tr><td>Vendor</td><td>Suppliers, contracted unit rates, contacts</td></tr>
+            <tr><td>FinishedGood</td><td>BOM quantities, selling prices, stock units</td></tr>
+            <tr><td>Invoice</td><td>Parsed &amp; synthetic billed amounts + math flag</td></tr>
+            <tr><td>ComplianceCert</td><td>ISO-9001 expiry dates (Clause 6.2)</td></tr>
+            <tr><td>QCReport</td><td>Batch defect rates &gt;5% threshold</td></tr>
+            <tr><td>DocumentRecord</td><td>Full text &amp; metadata synced to ChromaDB</td></tr>
+            <tr><td>AuditAnomaly</td><td>Live ledger of overbills, ISO &amp; QC breaches</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div><b>Edit Anywhere</b><span>Django Admin (<code>localhost:8000/admin</code>), Tab 4 Sandbox, Tab 5 Synthetic Studio, or incoming PDF Watchdog.</span></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div><b>Django Signals Fire</b><span><code>post_save</code> / <code>post_delete</code> listeners watch the 7 source tables (never <code>AuditAnomaly</code> to prevent loops).</span></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div><b>Batch Safety</b><span><code>pause_auto_sync()</code> wraps multi-row inserts inside <code>transaction.atomic()</code> so 20 rows trigger 1 sync, not 20.</span></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div><b>Full Cascade Refresh</b><span><code>sync_runtime_from_db()</code> updates Excel snapshots, Pandas, NetworkX, ChromaDB (<code>prune_stale=True</code>), Audit ledger, and Obsidian Git history.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · backend/procurement/{models,db_bridge,signals,admin}.py</span>
+      <span>05 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>A common judge question is: why put Django SQLite inside an AI project? One sentence: SQLite is Django's zero-setup single source of truth so data never drifts out of sync.</p>
+      <p>Every entity lives in 8 clean Django tables, which also gives us a full Admin UI at localhost:8000/admin for free. Whenever a procurement manager updates a vendor rate, renews an ISO certificate, commits synthetic invoices, or drops a new PDF, Django post_save signals automatically rebuild Pandas DataFrames, export Excel snapshots, update NetworkX, prune and re-embed ChromaDB, refresh the anomaly ledger, and commit a new snapshot to our Obsidian vault.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 6: SYNTHETIC DATA DESIGNER ==================== -->
+  <section class="slide" data-title="Synthetic Data Designer">
+    <p class="kicker">05 · Quality-Gated Synthetic Data</p>
+    <h2 class="h2">NeMo / FutureAGI-Style <span class="grad-text">Synthetic Data Studio</span></h2>
+    <p class="lede">Generate realistic, mathematically consistent invoices, real PDF artifacts, and labeled SFT/eval datasets on demand — without ever leaking bad rows into RAG.</p>
+    <div class="flow-stage mt-l" data-anim="stagger-list">
+      <div class="card card-top-accent" style="flex:1">
+        <h4>1. Seeded Samplers</h4>
+        <p><code>SamplerColumnConfig</code> samples real Django vendors, SKUs, quantities, and controlled overbill ratios (0–100%) deterministically.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="card card-top-purple" style="flex:1">
+        <h4>2. Local LLM Text</h4>
+        <p>Optional <code>LLMTextColumn</code> uses local Ollama (<code>gemma4-fast</code>) to write realistic buyer personas &amp; dispute scenario notes.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="card card-top-bad" style="flex:1">
+        <h4>3. 4 Quality Gates</h4>
+        <ul>
+          <li>Math sanity: <code>|qty×rate−total| ≤ $0.05</code></li>
+          <li>Zero-PII regex filter</li>
+          <li>Jaccard dedup (<code>&lt; 0.88</code>)</li>
+          <li>Vendor &amp; anomaly coverage</li>
+        </ul>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="card card-top-good" style="flex:1">
+        <h4>4. Atomic Commit</h4>
+        <p>Renders real <code>.pdf</code> files via <code>fpdf2</code>, writes Django rows, exports <code>synthetic_eval_sft.jsonl</code>, and runs 1 batched RAG sync.</p>
+      </div>
+    </div>
+    <div class="card mt-l">
+      <p><strong>Baseline Factory + Live Studio:</strong> <code>src/data_factory.py</code> plants the reproducible 68-file corpus &amp; <code>audit_ground_truth.json</code> (5 overbills = <strong>$3,255.33</strong>, 2 expired ISO certs, 2 QC fails &gt;5%), while Tab 5 lets judges generate &amp; verify fresh batches live on stage.</p>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · src/synthetic_designer.py &amp; src/data_factory.py</span>
+      <span>06 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>Inspired by NVIDIA NeMo Data Designer and FutureAGI's quality-gated methodology, we built a full Synthetic Data Studio in Tab 5.</p>
+      <p>First, deterministic samplers pick vendors, quantities, and anomaly rates with a fixed seed. Second, an optional local Ollama text column adds realistic remarks. Third — and most important — four automated quality gates reject any record with broken math, personal data patterns, near-duplicate text above 0.88 Jaccard similarity, or skewed coverage.</p>
+      <p>When you click Commit, it generates real PDF files, saves rows to Django inside pause_auto_sync, appends labeled evaluation records to JSONL, and syncs the entire RAG and Obsidian stack in one shot.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 7: 5-TAB STREAMLIT UI ==================== -->
+  <section class="slide" data-title="5-Tab Explainable UI">
+    <p class="kicker">06 · Explainable Operations Interface</p>
+    <h2 class="h2">5-Tab Interactive <span class="grad-text">Streamlit Workspace</span></h2>
+    <div class="grid g5 mt-l" data-anim="stagger-list">
+      <div class="card card-top-accent">
+        <h4>Tab 1 · Executive Audit</h4>
+        <p class="mt-s">Live KPI cards (<strong>$3,255.33</strong> exposure, 5 overbills, 2 ISO, 2 QC), discrepancy tables, and one-click <code>.md</code> / <code>.pdf</code> executive reports.</p>
+      </div>
+      <div class="card card-top-purple">
+        <h4>Tab 2 · Agentic Copilot</h4>
+        <p class="mt-s">Live <code>st.status()</code> LangGraph traces, <strong>8-turn memory</strong>, inline Plotly bar/line/pie charts &amp; 3D subgraphs, plus Verification Gate badge.</p>
+      </div>
+      <div class="card card-top-good">
+        <h4>Tab 3 · What-If Simulator</h4>
+        <p class="mt-s">Live <code>yfinance</code> futures (<code>ALI=F</code>, <code>HG=F</code>), BOM margin sliders, meeting-note alerts, and one-click <strong>Agentic Ollama Briefing</strong>.</p>
+      </div>
+      <div class="card card-top-warn">
+        <h4>Tab 4 · 3D Graph &amp; Action</h4>
+        <p class="mt-s">Offline touchable <strong>Obsidian 3D Force Graph</strong>, Human Explainer, Live Rate/ISO Sandbox, <code>watchdog</code> invoice alerts, &amp; Dispute Drafter.</p>
+      </div>
+      <div class="card card-top-bad">
+        <h4>Tab 5 · Synthetic &amp; DB</h4>
+        <p class="mt-s">Preview batches through 4 Quality Gates, commit to Django + RAG, and inspect all 8 live SQLite ORM tables.</p>
+      </div>
+    </div>
+    <div class="grid g2 mt-l">
+      <div class="card">
+        <h4>Live Multi-Turn Copilot Proof</h4>
+        <p>Turn 1: <em>"Show me all invoices from Vendor VND-008"</em> → returns <code>INV-2026-008</code> ($4,819.71) &amp; <code>INV-2026-018</code> ($1,222.50).<br>Turn 2: <em>"now make a bar chart of it"</em> → remembers VND-008, renders grouped Billed vs. Contracted chart inline, <strong>Verification Gate: PASSED</strong>.</p>
+      </div>
+      <div class="card">
+        <h4>Live Market + Meeting Note Insight</h4>
+        <p>Live <code>yfinance</code> showed Copper <code>+27.60%</code> ($9.60 → $12.25) with <strong>0 breaches</strong>, while Aluminum <code>-1.75%</code> hides VND-001's 12% freight surcharge warning — which breaches 3 products (<strong>$99,712.16</strong> at risk).</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · app.py (http://localhost:8501)</span>
+      <span>07 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>A black-box chatbot is never trustworthy in enterprise procurement. So we designed a 5-tab explainable workspace in Streamlit.</p>
+      <p>Tab 1 gives executives instant exposure numbers and PDF exports. Tab 2 streams every LangGraph tool call live inside st.status, remembers 8 turns of conversation, and renders charts or 3D subgraphs right inside the chat bubble. Tab 3 pairs live Yahoo Finance prices with deterministic BOM math and a one-click Ollama briefing. Tab 4 hosts our offline 3D Force Graph, live sandbox edits, and watchdog invoice simulator. Tab 5 runs the Synthetic Data Studio and Django ORM inspector.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 8: 3D GRAPH & OBSIDIAN VAULT ==================== -->
+  <section class="slide" data-title="3D Graph & Obsidian">
+    <p class="kicker">07 · Interactive Knowledge Graph</p>
+    <h2 class="h2">Offline Obsidian <span class="grad-text">3D Force Graph &amp; Vault</span></h2>
+    <div class="grid g2 mt-l">
+      <div class="card card-top-accent">
+        <h4>Touchable Three.js 3D Force Graph (Zero Wi-Fi)</h4>
+        <ul>
+          <li><strong>100% Offline Bundle:</strong> Vendored <code>3d-force-graph@1.73.4</code> + Three.js (707 KB) inlined into HTML — zero external CDN tags.</li>
+          <li><strong>Physics Interaction:</strong> Click-drag any node in 3D space; edges stretch and settle organically.</li>
+          <li><strong>Click-to-Fly Inspector Card:</strong> Smoothly orbits camera, glows 1-hop neighbors with directional link particles, and shows Audit Findings + clickable Neighbor Jump Chips.</li>
+          <li><strong>Interactive HUD:</strong> Live search (type <code>VND-008</code> + Enter), Labels toggle, Pause Physics, Reset Camera, and clickable Legend Filter pills.</li>
+          <li><strong>Chat Subgraph Mode:</strong> <code>focus_only=True</code> builds a clean 2-hop ego graph directly inside Tab 2 chat.</li>
+        </ul>
+      </div>
+      <div class="card card-top-purple">
+        <h4>1:1 Git-Versioned Obsidian Vault (<span class="badge-inline">obsidian_vault/</span>)</h4>
+        <ul>
+          <li><strong>167 Linked Markdown Notes:</strong> Every entity (<code>entities/*.md</code>), source document (<code>documents/*.md</code>), and Python module (<code>code/*.md</code>) mirrored 1:1.</li>
+          <li><strong>Typed Wikilink Edges:</strong> <code>SUPPLIES::</code>, <code>HAS_MSA::</code>, <code>HAS_CERT::</code>, <code>HAS_QC::</code>, <code>DOCUMENTED_BY::</code>, plus <code>#anomaly</code> tags.</li>
+          <li><strong>Zero Broken Links:</strong> Validated programmatically by <code>eval/run_benchmark.py</code> (0 broken wikilinks across all 167 notes).</li>
+          <li><strong>Time-Travel History:</strong> Auto-snapshots every DB or Sandbox edit into <code>history/CHANGELOG.md</code> and Git commits.</li>
+          <li><strong>Open Directly in Obsidian:</strong> Open folder as vault → press <code>Ctrl+G</code> for native Graph View.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · src/visualize_graph.py &amp; src/vault_sync.py</span>
+      <span>08 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>To make cross-document links immediately understandable to humans, we built two synced graph surfaces.</p>
+      <p>Inside Tab 4 — and inside chat bubbles — we replaced static Plotly 3D scatter plots with a fully offline Three.js 3D Force Graph. You can physically grab and drag nodes, search VND-008 to fly the camera right to it, inspect its Clause 4.1 overbilling and Clause 6.2 QC defect cards, and click linked neighbor chips to jump across the supply chain.</p>
+      <p>In parallel, vault_sync.py maintains a 1:1 Obsidian Markdown vault of 167 notes with zero broken wikilinks and automatic changelog history.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 9: AGENTIC CODING TOOLS & SKILLS ==================== -->
+  <section class="slide" data-title="Agentic Tools & Skills">
+    <p class="kicker">08 · How It Was Built</p>
+    <h2 class="h2">Agentic Coding Tools &amp; <span class="grad-text">Skills Committed to Git</span></h2>
+    <div class="grid g2 mt-m">
+      <div class="card card-top-accent">
+        <h4>Agentic Coding Tools &amp; Workflows</h4>
+        <ul>
+          <li><strong>Google Antigravity IDE:</strong> Autonomous coding workspace with multi-model orchestration (Gemini 4 Neon / Hydrogen + Claude Opus 5.5).</li>
+          <li><strong><code>/grill-me</code> Design Interview:</strong> Resolved architecture decisions one-by-one before writing code (offline Three.js, chat viz routing, memory scope).</li>
+          <li><strong><code>/swarm</code> Multi-Agent Team:</strong> Parallel workers with strict file ownership (<code>graph-3d</code>, <code>chat-agent</code>, <code>ui-wiring</code>, <code>verifier</code>, <code>monitor</code>) collaborating on a live board.</li>
+          <li><strong>Ponytail Discipline:</strong> Minimal-diff senior engineering — no bloat, always verified with tests.</li>
+          <li><strong><code>AGENTS.md</code> Contract:</strong> Principle 0 truthfulness, Django SSOT, and mandatory <code>ruff</code> / <code>mypy --strict</code> / <code>pytest</code> gates.</li>
+        </ul>
+      </div>
+      <div class="card card-top-good">
+        <h4>Curated Skills Used (All in <span class="badge-inline">.agents/skills/</span>)</h4>
+        <p class="mt-s"><strong>Core Stack &amp; Custom Skills:</strong></p>
+        <div class="skill-chips">
+          <span class="chip core">ollama-streamlit-production</span>
+          <span class="chip core">skills-over-mcp</span>
+          <span class="chip core">synthetic-data-designer</span>
+          <span class="chip core">html-ppt</span>
+          <span class="chip core">ponytail</span>
+          <span class="chip core">i-have-adhd</span>
+        </div>
+        <p class="mt-m"><strong>Architecture &amp; Planning:</strong></p>
+        <div class="skill-chips">
+          <span class="chip">idea-refine</span>
+          <span class="chip">spec-driven-development</span>
+          <span class="chip">planning-and-task-breakdown</span>
+          <span class="chip">agent-designer</span>
+          <span class="chip">api-and-interface-design</span>
+          <span class="chip">context-engineering</span>
+        </div>
+        <p class="mt-m"><strong>Verification, Testing &amp; Shipping:</strong></p>
+        <div class="skill-chips">
+          <span class="chip">gravitas</span>
+          <span class="chip">gravitas-python</span>
+          <span class="chip">test-driven-development</span>
+          <span class="chip">debugging-and-error-recovery</span>
+          <span class="chip">code-review-and-quality</span>
+          <span class="chip">ship-gate</span>
+          <span class="chip">work-unit-commits</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · 34 Skills + 2 Rules versioned in .agents/</span>
+      <span>09 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>Just as important as what we built is how we engineered it using modern agentic coding workflows.</p>
+      <p>We built ProcureGuard AI inside Google Antigravity IDE using slash workflows: /grill-me to lock every architectural trade-off upfront, and /swarm to run specialized workers in parallel — one for the offline Three.js graph, one for chat memory and visualization tools, one for Streamlit wiring, and an independent verifier running tests and browser checks.</p>
+      <p>Every skill and guardrail file that guided the agents — including ollama-streamlit-production, synthetic-data-designer, gravitas-python, ponytail, and html-ppt — is committed right inside .agents/skills/ in the GitHub repository so anyone can inspect and reuse our exact setup.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 10: VERIFIED BENCHMARKS ==================== -->
+  <section class="slide" data-title="Verified Benchmarks">
+    <p class="kicker">09 · Measured, Not Claimed</p>
+    <h2 class="h2">Verified Benchmarks &amp; <span class="grad-text">Quality Gates</span></h2>
+    <div class="grid g3 mt-m" data-anim="stagger-list">
+      <div class="kpi">
+        <div class="val grad-text">100%</div>
+        <div class="lbl">Audit Recall &amp; Precision</div>
+        <div class="sub">5/5 Overbills · 2/2 ISO · 2/2 QC</div>
+      </div>
+      <div class="kpi">
+        <div class="val" style="color:var(--good)">0.585s</div>
+        <div class="lbl">Incremental PDF → RAG</div>
+        <div class="sub">Parse + DB + 1024-dim Chroma + Graph</div>
+      </div>
+      <div class="kpi">
+        <div class="val" style="color:var(--accent)">21 / 21</div>
+        <div class="lbl">Pytest Suite Passing</div>
+        <div class="sub">0 ruff · 0 mypy --strict errors</div>
+      </div>
+      <div class="kpi">
+        <div class="val" style="color:var(--warn)">$3,255.33</div>
+        <div class="lbl">Detected Baseline Exposure</div>
+        <div class="sub">100% matched to ground truth JSON</div>
+      </div>
+      <div class="kpi">
+        <div class="val" style="color:var(--accent-2)">65 / 65</div>
+        <div class="lbl">Zero-Duplicate Vector Store</div>
+        <div class="sub">Exact 1:1 parity with Django DB</div>
+      </div>
+      <div class="kpi">
+        <div class="val" style="color:var(--good)">167 / 0</div>
+        <div class="lbl">Obsidian Notes / Broken Links</div>
+        <div class="sub">Verified by eval/run_benchmark.py</div>
+      </div>
+    </div>
+    <div class="card mt-m">
+      <p><strong>Local Hardware Proof:</strong> Verified end-to-end on Windows 11 · Python 3.12 · 15.7 GB RAM · NVIDIA RTX 4050 running <code>gemma4-fast:latest</code> (default), <code>qwen25-fast:latest</code> (fast alt), and <code>qwen3-embedding:0.6b</code> (1024-dim).</p>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · Quality &amp; Performance Benchmarks</span>
+      <span>10 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>Every metric on this slide is measured directly from our test suite and benchmark harness — zero guesswork.</p>
+      <p>We hit 100% recall and 100% precision against audit_ground_truth.json, detecting every overbilled invoice, expired ISO certificate, and QC failure totaling $3,255.33. Dropping a new PDF takes 0.585 seconds from file arrival to vector indexing and alert drafting. All 21 pytest tests pass alongside zero ruff and zero strict mypy errors, ChromaDB has exact 65-for-65 parity with Django with zero duplicates, and all 167 Obsidian notes have zero broken wikilinks — all running locally on an RTX 4050 laptop.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 11: DEMO PLAYBOOK & INSTALLATION ==================== -->
+  <section class="slide" data-title="Demo & Installation">
+    <p class="kicker">10 · Reproducibility &amp; Live Demo</p>
+    <h2 class="h2">5-Minute Demo &amp; <span class="grad-text">Quick Installation</span></h2>
+    <div class="grid g2 mt-m">
+      <div>
+        <div class="step-row">
+          <div class="step-num">T1</div>
+          <div><b>Executive Audit ($3,255.33)</b><span>Show 5 overbills, 2 expired ISO certs, 2 QC fails, and instant PDF report export.</span></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">T2</div>
+          <div><b>Memory + Inline Visuals</b><span>Ask for VND-008 invoices → <em>"now make a bar chart of it"</em> → <em>"show the 3d network graph for it"</em>.</span></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">T3</div>
+          <div><b>Live yfinance + Ollama Briefing</b><span>Sync live metals, show Copper +27.6%, then trigger +12% VND-001 surcharge briefing ($99,712.16 at risk).</span></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">T4</div>
+          <div><b>3D Force Graph + Watchdog</b><span>Drag nodes, search VND-008, inspect Clause 4.1/6.2 cards, click Simulate Incoming Invoice.</span></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">T5</div>
+          <div><b>Synthetic Studio + Django Admin</b><span>Preview 5 synthetic invoices passing 4 gates → Commit → inspect live at <code>localhost:8000/admin</code>.</span></div>
+        </div>
+      </div>
+      <div class="code-box"><span class="cm"># 1. Clone &amp; create Python 3.12 venv</span>
+<span class="kw">git</span> clone https://github.com/adhimiw/procureguard-ai.git
+<span class="kw">cd</span> procureguard-ai
+<span class="kw">py</span> -3.12 -m venv .venv
+.\.venv\Scripts\pip install -e <span class="hi">".[dev]"</span>
+
+<span class="cm"># 2. Pull local Ollama models</span>
+<span class="kw">ollama</span> pull <span class="ok">qwen3-embedding:0.6b</span>
+<span class="kw">ollama</span> pull <span class="ok">gemma4:latest</span>  <span class="cm"># or gemma4-fast / qwen25-fast</span>
+
+<span class="cm"># 3. Migrate Django SQLite &amp; run benchmark</span>
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe eval\run_benchmark.py
+
+<span class="cm"># 4. Launch 5-Tab Streamlit UI (and optional Admin)</span>
+.\.venv\Scripts\streamlit.exe run <span class="ok">app.py</span>
+.\.venv\Scripts\python.exe manage.py runserver</div>
+    </div>
+    <div class="slide-foot">
+      <span>ProcureGuard AI · Live Demo &amp; Setup</span>
+      <span>11 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>On the left is our 5-minute live demo sequence across all five tabs, and on the right are the exact commands anyone needs to clone and reproduce the entire environment from scratch in under five minutes.</p>
+      <p>Notice that everything auto-bootstraps on first run: if SQLite is empty, app.py generates the 68-file baseline dataset, imports it into Django, indexes ChromaDB, builds NetworkX, and syncs the Obsidian vault automatically.</p>
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 12: CLOSING / Q&A ==================== -->
+  <section class="slide" data-title="Q&A & Thanks">
+    <div class="cover-fx" data-fx="neural-net"></div>
+    <div class="cover-content" style="text-align:center; margin:auto 0;">
+      <p class="kicker">Local-First · Deterministic · Explainable</p>
+      <h1 class="h1" style="font-size:96px" data-anim="rise-in">Thank You <span class="grad-text">&amp; Q&amp;A</span></h1>
+      <p class="lede" style="margin:18px auto 0">
+        ProcureGuard AI — Zero cloud leaks. Zero hallucinated math. Full cross-document auditability.
+      </p>
+      <div class="pill-row" style="justify-content:center; margin-top:34px">
+        <span class="pill accent-pill">github.com/adhimiw/procureguard-ai</span>
+        <span class="pill good">Streamlit: localhost:8501</span>
+        <span class="pill">Django Admin: localhost:8000/admin</span>
+        <span class="pill warn">Obsidian Vault: obsidian_vault/</span>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Press S for Presenter View · T to cycle 5 themes · O for Overview · F for Fullscreen</span>
+      <span>12 / 12</span>
+    </div>
+    <aside class="notes">
+      <p>Thank you all for your time! To summarize ProcureGuard AI in one line: it keeps 100% of procurement data local, uses Django as a reactive single source of truth, splits math, graph traversal, and semantic clauses across specialized engines, and verifies every single dollar before presenting it.</p>
+      <p>The entire project — including the source code, tests, Obsidian vault, this HTML presentation, and all agentic coding skills — is open on GitHub. I'd love to take your questions or jump straight into a live demo!</p>
+    </aside>
+  </section>
+
+</div>
+
+<div class="hud-hint">← → Navigate · S Presenter Mode · T Theme · O Overview · F Fullscreen · N Notes</div>
+
+<script src="assets/runtime.js"></script>
+<script src="assets/animations/fx-runtime.js"></script>
+<script src="assets/animations/fx/knowledge-graph.js"></script>
+<script src="assets/animations/fx/neural-net.js"></script>
+</body>
+</html>
